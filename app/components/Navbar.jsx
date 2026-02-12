@@ -50,19 +50,24 @@ const Navbar = () => {
       </div>
       <div className="hidden xl:flex w-20"></div>
       {/* Mobile Menu Icon (Click to Toggle) */}
-      <div
-        className="xl:hidden ml-auto cursor-pointer z-40"
+      <button
+        type="button"
+        className="xl:hidden ml-auto z-40 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none rounded cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
+        aria-controls="mobile-menu"
       >
         {isOpen ? (
           <FiX size={28} className="text-white block right-10" />
         ) : (
           <FiMenu size={28} className="text-white block  right-10" />
         )}
-      </div>
+      </button>
 
       {/* Mobile Menu */}
       <div
+        id="mobile-menu"
         className={`fixed top-4 right-1 w-1/2 bg-[#94949481] border-2 border-gray-700 text-white p-6 shadow-md rounded-lg z-30 ${
           isOpen ? "block" : "hidden"
         } lg:hidden`}
